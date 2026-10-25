@@ -33,7 +33,7 @@ Lifecycle rules are provider-agnostic. They read only the normalized stage, outc
 
 ## Notes on specific rules
 
-- **Duplicates** need a delivery key: an event id, or a documented combination of fields. When a provider sends no such key, duplicates cannot be detected and the provider page says so.
+- **Duplicates** are confirmed when two events share a delivery key: an event id, or a documented combination of fields. When a provider sends no such key, records with identical content are reported as a *possible* repeat and counted once by the other rules. Where a provider documents that identical records can be separate events (for example two equal partial refunds), they are never merged.
 - **Amount mismatch** for subscriptions compares refunds with the total of all billed cycles, not with one cycle.
 - **Retry risk** never assumes that a timed-out request failed.
 - A finding is a pointer for investigation, not a verdict. "This is not a defect by itself" is said explicitly where it applies, for example for out-of-order delivery.
