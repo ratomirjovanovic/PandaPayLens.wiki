@@ -35,9 +35,9 @@ A provider's overall status is `supported` only when every capability is `suppor
 
 Planned and research providers are listed on the providers page but are **not analyzed** and are never counted as supported.
 
-As of 0.5.0, Worldpay (Access Worldpay JSON), Cybersource (REST Payments API), Authorize.net (JSON API and webhooks) and Nuvei (REST API 1.0 and DMNs) are `documentation_verified`. Their research is in [`docs/providers/research/`](https://github.com/ratomirjovanovic/PandaPayLens/tree/main/docs/providers/research), and their adapters are being built.
+Research for every implemented general provider is in [`docs/providers/research/`](https://github.com/ratomirjovanovic/PandaPayLens/tree/main/docs/providers/research). The remaining general candidates (Paysafe, Airwallex, Rapyd, dLocal, EBANX, BlueSnap, PayU India, Razorpay, Paystack and Flutterwave) are still in research.
 
-## Analyzable providers (as of 0.4.0)
+## Analyzable providers (as of 0.6.0)
 
 | Provider        | Status    | Group      |
 | --------------- | --------- | ---------- |
@@ -49,6 +49,10 @@ As of 0.5.0, Worldpay (Access Worldpay JSON), Cybersource (REST Payments API), A
 | Braintree       | limited   | general    |
 | Mollie          | limited   | general    |
 | Square          | limited   | general    |
+| Worldpay        | limited   | general    |
+| Cybersource     | limited   | general    |
+| Authorize.net   | limited   | general    |
+| Nuvei           | limited   | general    |
 | CCBill          | limited   | high-risk  |
 | Segpay          | limited   | high-risk  |
 | Verotel         | limited   | high-risk  |
