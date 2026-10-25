@@ -35,9 +35,9 @@ A provider's overall status is `supported` only when every capability is `suppor
 
 Planned and research providers are listed on the providers page but are **not analyzed** and are never counted as supported.
 
-Research for every implemented general provider is in [`docs/providers/research/`](https://github.com/ratomirjovanovic/PandaPayLens/tree/main/docs/providers/research). The remaining general candidates (Paysafe, Airwallex, Rapyd, dLocal, EBANX, BlueSnap, PayU India, Razorpay, Paystack and Flutterwave) are still in research.
+Research for every implemented general provider is in [`docs/providers/research/`](https://github.com/ratomirjovanovic/PandaPayLens/tree/main/docs/providers/research). Every roadmap provider with public developer documentation is implemented. Pavilion Payments and Epoch publish no developer documentation and stay blocked.
 
-## Analyzable providers (as of 0.6.0)
+## Analyzable providers (as of 0.8.0)
 
 | Provider        | Status    | Group      |
 | --------------- | --------- | ---------- |
@@ -53,6 +53,16 @@ Research for every implemented general provider is in [`docs/providers/research/
 | Cybersource     | limited   | general    |
 | Authorize.net   | limited   | general    |
 | Nuvei           | limited   | general    |
+| Paysafe         | limited   | general    |
+| Airwallex       | limited   | general    |
+| Rapyd           | limited   | general    |
+| dLocal          | limited   | general    |
+| EBANX           | limited   | general    |
+| BlueSnap        | limited   | general    |
+| PayU India      | limited   | general    |
+| Razorpay        | limited   | general    |
+| Paystack        | limited   | general    |
+| Flutterwave     | limited   | general    |
 | CCBill          | limited   | high-risk  |
 | Segpay          | limited   | high-risk  |
 | Verotel         | limited   | high-risk  |
