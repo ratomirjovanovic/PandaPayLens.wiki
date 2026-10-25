@@ -32,7 +32,7 @@ One XML document, or an HTTP message with an XML body, becomes one record. Attri
 
 XML is read defensively: a document with a DOCTYPE or any entity declaration is rejected, so external entities and entity expansion cannot happen. Only the five predefined entities and numeric character references are decoded. Nesting depth, element count (50,000) and text length are limited.
 
-Adapters that analyze XML (since 0.11.0):
+Adapters that analyze XML (since 0.11.0; Worldpay since 0.12.0):
 
 | Provider      | XML analyzed                                                                   |
 | ------------- | ------------------------------------------------------------------------------ |
@@ -41,6 +41,7 @@ Adapters that analyze XML (since 0.11.0):
 | Authorize.net | XML API `createTransactionResponse` and `ErrorResponse` (`AnetApi` namespace)  |
 | BlueSnap      | Payment API card transactions and errors (`http://ws.plimus.com` namespace)    |
 | Inpay         | ISO 20022 pain.002 and pacs.002 status reports                                 |
+| Worldpay      | WPG `paymentService` replies and order notifications, cnpAPI online responses  |
 
 XML from other providers is reported as an unsupported record, not as a parse error. ISO 20022 is a generic standard: an Inpay status report is attributed automatically only when it names Inpay as initiating party, otherwise select Inpay manually.
 
@@ -48,7 +49,7 @@ You can paste several inputs at once by dropping multiple files. Each file is a 
 
 ## Not supported
 
-- **XML with a DOCTYPE or entity declarations**, for safety.
+- **XML with a DOCTYPE or entity declarations**, for safety. Worldpay WPG documents start with a DOCTYPE line; remove that line before pasting.
 - **Binary files, PDFs, screenshots.**
 - **Formats an adapter marks as "recognized but not analyzed".** The record is identified, and the result says it is not analyzed, instead of guessing.
 
