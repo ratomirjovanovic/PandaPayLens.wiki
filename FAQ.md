@@ -10,7 +10,7 @@ No. PandaPayLens only reads what you paste.
 The code is not in the provider's public documentation, or the documentation gives several meanings. PandaPayLens shows what is documented and does not guess.
 
 **Why is a provider "limited"?**
-Usually because the provider sends no event ids or timestamps, uses XML for some responses, or lets merchants rename fields. The provider page lists the exact reasons. See [[Providers and Capabilities]].
+Usually because the provider sends no event ids or timestamps, uses XML that is not yet supported for some responses, or lets merchants rename fields. The provider page lists the exact reasons. See [[Providers and Capabilities]].
 
 **Detection picked the wrong provider or none at all.**
 Choose the provider manually in the selector. If the payload is a documented format, please open a bug with the masked export.
