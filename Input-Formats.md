@@ -26,6 +26,18 @@ An HTTP error response (status 400 or higher) is analyzed even when its body is 
 - **HTML error pages**, for example a proxy's 502 page: the status is kept and the markup is ignored.
 - **No body at all:** the status line alone is analyzed.
 
+### Plain name: value text
+
+Some legacy APIs answer with one `name: value` pair per line, for example the Verotel FlexPay status page:
+
+```text
+response: FOUND
+saleID: 13029033
+saleResult: APPROVED
+```
+
+Such text becomes one record; repeated names become lists. Pasted alone it needs at least two lines, so a sentence such as `Error: not found` is not read as data. As the body of a raw HTTP response with `Content-Type: text/plain` and a status below 400, one line is enough.
+
 ### XML
 
 One XML document, or an HTTP message with an XML body, becomes one record. Attributes are read as `@name`, repeated elements as lists, namespace prefixes are removed and the root element and its namespace are kept so adapters can identify the provider. CDATA is read; comments and processing instructions are skipped.
