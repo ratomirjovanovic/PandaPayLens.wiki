@@ -14,6 +14,10 @@
 
 Form bodies are recognized when the content type is `application/x-www-form-urlencoded`, and also when a provider labels them `text/plain` or `text/html`.
 
+### Documentation-style JSON
+
+Some providers publish JSON examples with trailing commas or `//` and `/* */` comments. If strict parsing fails, PandaPayLens removes only those two things (never inside string values) and tries again. When that works, the analysis shows a `LENIENT_JSON` warning that names what was removed. Any other syntax error (single quotes, unquoted keys, missing brackets) is not repaired and is reported with its position.
+
 You can paste several inputs at once by dropping multiple files. Each file is a separate source in the timeline.
 
 ## Not supported

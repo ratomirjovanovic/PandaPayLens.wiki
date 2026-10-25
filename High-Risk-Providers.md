@@ -8,11 +8,11 @@ Some providers mainly serve merchants in high-risk or regulated sectors: subscri
 
 High-risk providers are added in waves, each released separately:
 
-| Wave | Providers                                                                         | Status (0.3.0)                          |
+| Wave | Providers                                                                         | Status (0.4.0)                          |
 | ---- | --------------------------------------------------------------------------------- | --------------------------------------- |
 | HR-1 | CCBill, Segpay, Verotel, NETbilling, PXP Financial, Trust Payments                | released, limited                       |
 | HR-2 | emerchantpay, Ecommpay, Paymentwall, NMI, MiFinity, AstroPay, Skrill, eZeeWallet  | released, limited                       |
-| HR-3 | Finrax, Inpay, DECTA, Trustly                                                     | documentation verified, not yet built   |
+| HR-3 | Finrax, Inpay, DECTA, Trustly                                                     | released, limited                       |
 | -    | Pavilion Payments, Epoch                                                          | blocked: no public developer docs       |
 
 ## Research method

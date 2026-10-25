@@ -35,7 +35,7 @@ A provider's overall status is `supported` only when every capability is `suppor
 
 Planned and research providers are listed on the providers page but are **not analyzed** and are never counted as supported.
 
-## Analyzable providers (as of 0.3.0)
+## Analyzable providers (as of 0.4.0)
 
 | Provider        | Status    | Group      |
 | --------------- | --------- | ---------- |
@@ -61,6 +61,10 @@ Planned and research providers are listed on the providers page but are **not an
 | AstroPay        | limited   | high-risk  |
 | Skrill          | limited   | high-risk  |
 | eZeeWallet      | limited   | high-risk  |
+| Finrax          | limited   | high-risk  |
+| Inpay           | limited   | high-risk  |
+| DECTA           | limited   | high-risk  |
+| Trustly         | limited   | high-risk  |
 
 The exact per-capability status and the list of limitations of each provider are on its page, for example [providers/stripe](https://ratomirjovanovic.github.io/PandaPayLens/providers/stripe/).
 
