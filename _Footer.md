@@ -1,0 +1,1 @@
+PandaPayLens is open source under the Apache-2.0 license. [Demo](https://ratomirjovanovic.github.io/PandaPayLens/) · [Repository](https://github.com/ratomirjovanovic/PandaPayLens) · [Changelog](https://github.com/ratomirjovanovic/PandaPayLens/blob/main/CHANGELOG.md)

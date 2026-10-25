@@ -1,0 +1,52 @@
+# Input Formats
+
+## Accepted input
+
+| Format                    | Example                                                                 | Notes                                                                 |
+| ------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| JSON object               | one webhook or API response                                             |                                                                       |
+| JSON array                | `[ {...}, {...} ]`                                                      | one record per element                                                |
+| JSON Lines                | one JSON object per line                                                | typical log export                                                    |
+| URL-encoded form          | `status=declined&code=05&amount=10.00`                                  | lines starting with `&` are joined, as in many documentation examples |
+| Raw HTTP request          | `POST /webhook HTTP/1.1` + headers + body                               | query parameters are kept as redacted metadata                        |
+| Raw HTTP response         | `HTTP/1.1 402 Payment Required` + headers + body                        | the status code and reason phrase are used, even without a body       |
+| Callback URL              | `https://example.com/postback?status=...&id=...`                        | for GET postbacks that carry data in the query string                 |
+
+Form bodies are recognized when the content type is `application/x-www-form-urlencoded`, and also when a provider labels them `text/plain` or `text/html`.
+
+You can paste several inputs at once by dropping multiple files. Each file is a separate source in the timeline.
+
+## Not supported
+
+- **XML.** Some providers (for example parts of emerchantpay, Skrill and payabl.) answer in XML. Pasting XML returns a clear `UNSUPPORTED_FORMAT` message. Paste the JSON or form version if the provider offers one.
+- **Binary files, PDFs, screenshots.**
+- **Formats an adapter marks as "recognized but not analyzed".** The record is identified, and the result says it is not analyzed, instead of guessing.
+
+## Limits
+
+| Limit                         | Value       |
+| ----------------------------- | ----------- |
+| One input                     | 5 MB        |
+| All files in one analysis     | 20 MB       |
+| JSON nesting depth            | 64          |
+| Records per input             | 5000        |
+| Length of one string value    | 100,000     |
+| Browser analysis time         | 20 seconds  |
+
+When a limit is exceeded, the analysis stops with a clear error instead of producing partial results silently.
+
+## Parse errors
+
+| Code                  | Meaning                                                      |
+| --------------------- | ------------------------------------------------------------ |
+| `EMPTY_INPUT`         | nothing to analyze                                           |
+| `INPUT_TOO_LARGE`     | the input is over the size limit                             |
+| `INVALID_JSON`        | the JSON could not be parsed; the position is shown          |
+| `INVALID_HTTP`        | the text starts like an HTTP message but is not valid        |
+| `UNSUPPORTED_FORMAT`  | for example XML                                              |
+
+## Tips
+
+- Paste **the whole HTTP message** when the provider puts information in headers or the URL. For example, CCBill sends the webhook event type only in the query string.
+- Paste **all related events together**. Correlation, ordering and most rules need more than one event.
+- Keep the **original order** of a log export. Without timestamps, arrival order is all PandaPayLens can use.
