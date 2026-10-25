@@ -35,6 +35,8 @@ A provider's overall status is `supported` only when every capability is `suppor
 
 Planned and research providers are listed on the providers page but are **not analyzed** and are never counted as supported.
 
+As of 0.5.0, Worldpay (Access Worldpay JSON), Cybersource (REST Payments API), Authorize.net (JSON API and webhooks) and Nuvei (REST API 1.0 and DMNs) are `documentation_verified`. Their research is in [`docs/providers/research/`](https://github.com/ratomirjovanovic/PandaPayLens/tree/main/docs/providers/research), and their adapters are being built.
+
 ## Analyzable providers (as of 0.4.0)
 
 | Provider        | Status    | Group      |

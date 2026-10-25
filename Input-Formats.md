@@ -18,6 +18,14 @@ Form bodies are recognized when the content type is `application/x-www-form-urle
 
 Some providers publish JSON examples with trailing commas or `//` and `/* */` comments. If strict parsing fails, PandaPayLens removes only those two things (never inside string values) and tries again. When that works, the analysis shows a `LENIENT_JSON` warning that names what was removed. Any other syntax error (single quotes, unquoted keys, missing brackets) is not repaired and is reported with its position.
 
+### Error responses without JSON
+
+An HTTP error response (status 400 or higher) is analyzed even when its body is not JSON:
+
+- **Plain text**, for example `Invalid order status`: the status and the text are kept. The text is whitespace-collapsed, scrubbed and capped at 500 characters, and adapters that document such texts can decode them. Because short texts rarely identify a provider, select the provider manually if detection does not pick it.
+- **HTML error pages**, for example a proxy's 502 page: the status is kept and the markup is ignored.
+- **No body at all:** the status line alone is analyzed.
+
 You can paste several inputs at once by dropping multiple files. Each file is a separate source in the timeline.
 
 ## Not supported
