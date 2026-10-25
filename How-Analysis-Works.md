@@ -5,7 +5,7 @@ Every analysis runs the same deterministic pipeline. The same input always gives
 ```
 raw text
   -> 1. parse        bounded parsing into records (JSON, JSON Lines, form, HTTP, URL)
-  -> 2. redact       sensitive fields removed before anything else sees them
+  -> 2. sanitize     prototype keys dropped; sensitive fields detected
   -> 3. detect       each adapter scores each record by structure
   -> 4. normalize    the winning adapter turns records into normalized events
   -> 5. decode       provider codes become decoded errors
@@ -18,9 +18,11 @@ raw text
 
 The input is split into records. A JSON array becomes one record per element, JSON Lines one per line, a form body one record, and a raw HTTP message one record whose body is parsed by its content type. Parsing has hard limits on size, depth, record count and string length (see [[Input Formats]]), so a hostile or huge input cannot freeze the page.
 
-## 2. Redact
+## 2. Sanitize
 
-Card numbers, security codes, expiry dates, tokens, secrets, signatures, names, emails, addresses and IP addresses are removed or replaced. Card numbers are also caught by a Luhn check wherever they appear. Keys that could be used for prototype pollution (`__proto__`, `constructor`, `prototype`) are dropped. See [[Privacy and Security]].
+Keys that could be used for prototype pollution (`__proto__`, `constructor`, `prototype`) are dropped from every record. Sensitive fields (card numbers, security codes, tokens, secrets, signatures, personal and bank data) are detected and listed in the sensitive-data warning.
+
+Adapters read the original record, but copy only allowlisted, non-sensitive fields into events, and provider messages pass through a sanitizer. Everything PandaPayLens shows or exports, including the raw data view, is redacted. See [[Privacy and Security]].
 
 ## 3. Detect
 

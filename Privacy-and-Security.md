@@ -11,7 +11,7 @@ Nowhere. Payment data you paste is analyzed in your browser (in a Web Worker) or
 
 ## Redaction
 
-Before any adapter or rule sees a record, sensitive data is removed:
+Sensitive data is removed from everything PandaPayLens shows or exports: the raw data view, events, findings and reports.
 
 | Removed or replaced                                                       | How                                               |
 | ------------------------------------------------------------------------- | ------------------------------------------------- |
@@ -20,7 +20,7 @@ Before any adapter or rule sees a record, sensitive data is removed:
 | names, emails, phone numbers, addresses, IP addresses                     | blocked field names                               |
 | prototype keys (`__proto__`, `constructor`, `prototype`)                  | dropped with a warning                            |
 
-Adapters copy only allowlisted, non-sensitive fields into events, and provider messages pass through a sanitizer. A final pass over every report removes anything that still looks sensitive, wherever it was planted. These guarantees are covered by property-based tests that plant card numbers, emails and secrets in random places.
+Adapters read the original record locally but copy only allowlisted, non-sensitive fields into events, and provider messages pass through a sanitizer. A final pass over every report removes anything that still looks sensitive, wherever it was planted. These guarantees are covered by property-based tests that plant card numbers, emails and secrets in random places.
 
 ## Identifier masking
 
