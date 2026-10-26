@@ -1,12 +1,27 @@
 # Command Line Interface
 
-The CLI runs the same engine as the website, offline. Build it from the repository (the npm package is not published yet):
+The CLI runs the same engine as the website, offline. It is published on npm as [`pandapaylens`](https://www.npmjs.com/package/pandapaylens) (since 0.14.0) and needs Node.js 22 or later:
 
 ```bash
-pnpm install
-pnpm build:packages
-node packages/cli/dist/bin.js --help
+npx pandapaylens --help
+npm install --global pandapaylens   # or install it once
 ```
+
+From a clone of the repository, run `pnpm install && pnpm build:packages` and use `node packages/cli/dist/bin.js` in place of `pandapaylens`.
+
+## Library
+
+The same package is a library with TypeScript types and no runtime dependencies:
+
+```ts
+import { analyze, toMarkdownReport } from "pandapaylens";
+
+const r = analyze(text); // or analyze(text, { provider: "adyen" })
+if (r.ok) console.log(toMarkdownReport(r.result));
+else console.error(r.error.message);
+```
+
+`analyze` uses every adapter and the default rules. `analyzeText`, `ADAPTERS`, `MANIFESTS`, `defaultRules`, `toJsonReport` and the result types are exported as well.
 
 ## Commands
 

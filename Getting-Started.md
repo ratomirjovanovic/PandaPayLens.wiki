@@ -39,13 +39,12 @@ pnpm --filter @pandapaylens/web dev
 The CLI analyzes files or standard input without a browser. It is useful in scripts and CI.
 
 ```bash
-pnpm build:packages
-node packages/cli/dist/bin.js analyze path/to/webhooks.json
-node packages/cli/dist/bin.js decode response.txt --format markdown
-cat events.jsonl | node packages/cli/dist/bin.js timeline -
+npx pandapaylens analyze path/to/webhooks.json
+npx pandapaylens decode response.txt --format markdown
+cat events.jsonl | npx pandapaylens timeline -
 ```
 
-The npm package is not published yet. See [[Command Line Interface]] for every command and option.
+It needs Node.js 22 or later and runs offline. See [[Command Line Interface]] for every command and option.
 
 ## Good first inputs
 
