@@ -3,8 +3,11 @@
 PandaPayLens is an open-source, local-first tool that explains payment errors and puts payment events on a timeline. You paste an API response, a webhook, a postback or a log export, and it tells you what the provider reported, what the code means, which events belong together and what looks wrong.
 
 - **Live demo:** https://ratomirjovanovic.github.io/PandaPayLens/
+- **Demo video (1 min):** https://ratomirjovanovic.github.io/PandaPayLens/media/pandapaylens-demo.mp4
 - **Source:** https://github.com/ratomirjovanovic/PandaPayLens
 - **License:** Apache-2.0
+
+[![Play the 60 second PandaPayLens demo video](https://raw.githubusercontent.com/ratomirjovanovic/PandaPayLens/main/docs/media/pandapaylens-demo-play.jpg)](https://ratomirjovanovic.github.io/PandaPayLens/media/pandapaylens-demo.mp4)
 
 ## What it does
 
