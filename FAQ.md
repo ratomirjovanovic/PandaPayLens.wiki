@@ -31,4 +31,4 @@ No. It is a diagnostic tool only. See [[High-Risk Providers]].
 Yes, with the CLI and `--fail-on`. See [[Command Line Interface]].
 
 **Is there an npm package?**
-Not yet. Build the CLI from the repository for now.
+Yes, since 0.14.0: [`pandapaylens`](https://www.npmjs.com/package/pandapaylens). Run `npx pandapaylens analyze events.json`, or `import { analyze } from "pandapaylens"` in Node.js 22 or later. See [[Command Line Interface]].
